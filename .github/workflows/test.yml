@@ -1,0 +1,61 @@
+name: Test
+on:
+  push: { paths-ignore: ["*.md", "*.png"] }
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q ziglang==0.14.1; printf '#!/bin/sh\nexec python3 -m ziglang "$@"\n' > /tmp/zig; chmod +x /tmp/zig; ZIG=/tmp/zig sh build.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: plugin, path: build/*.tpp }
+  windows:
+    needs: build
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: LABSN/sound-ci-helpers@v1
+      - uses: actions/download-artifact@v4
+        with: { name: plugin }
+      - shell: bash
+        run: |
+          choco install ffmpeg -y --no-progress | tail -1; unzip -q KantiVoice-1.0.1.tpp
+          ffmpeg -loglevel error -y -f dshow -i "audio=CABLE Output (VB-Audio Virtual Cable)" -t 25 -ac 1 -ar 24000 -f s16le a.raw & sleep 3
+          python test/talk.py KantiVoice/kanti-voice.exe; wait; python test/heard.py a.raw 4
+  linux:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plugin }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq pulseaudio pulseaudio-utils xvfb openbox imagemagick xdotool libfuse2t64 > /dev/null; unzip -q KantiVoice-1.0.1.tpp
+          pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=out rate=24000 channels=1 format=s16le; pactl set-default-sink out
+          parec --latency-msec=30 -d out.monitor --raw --format=s16le --rate=24000 --channels=1 > a.raw & R=$!
+          python test/talk.py KantiVoice/kanti-voice-linux; kill $R; python test/heard.py a.raw 4
+      - name: The real Touch Portal starts it
+        run: sh test/in_touch_portal.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: touch-portal, path: out }
+  mac:
+    needs: build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plugin }
+      - run: unzip -q KantiVoice-1.0.1.tpp; python3 test/talk.py KantiVoice/kanti-voice-mac; arch -x86_64 KantiVoice/kanti-voice-mac 2>&1 | grep "not running" || echo "no Rosetta here"
+  release: # The file that the tests above have just used.
+    if: github.ref_type == 'tag'
+    needs: [windows, linux, mac]
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: plugin, path: files }
+      - run: gh release create $GITHUB_REF_NAME files/* --repo $GITHUB_REPOSITORY --title "Kanti Voice for Touch Portal" --notes "In Touch Portal press the wrench, choose Import plug-in, and pick KantiVoice-1.0.1.tpp."
+        env: { GH_TOKEN: "${{ github.token }}" }

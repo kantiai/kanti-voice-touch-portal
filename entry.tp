@@ -1,0 +1,37 @@
+{
+  "api": 7,
+  "version": 101,
+  "name": "Kanti Voice",
+  "id": "com.kantiai.voice",
+  "configuration": { "colorDark": "#0F2A22", "colorLight": "#14785A", "parentCategory": "audio" },
+  "plugin_start_cmd_windows": "\"%TP_PLUGIN_FOLDER%KantiVoice\\kanti-voice.exe\"",
+  "plugin_start_cmd_mac": "%TP_PLUGIN_FOLDER%KantiVoice/kanti-voice-mac",
+  "plugin_start_cmd_linux": "%TP_PLUGIN_FOLDER%KantiVoice/kanti-voice-linux",
+  "categories": [
+    {
+      "id": "com.kantiai.voice.main",
+      "name": "Kanti Voice",
+      "imagepath": "%TP_PLUGIN_FOLDER%KantiVoice/icon.png",
+      "actions": [
+        {
+          "id": "com.kantiai.voice.say",
+          "name": "Say a sentence",
+          "prefix": "Kanti Voice",
+          "type": "communicate",
+          "lines": { "action": [ { "language": "default", "data": [ { "lineFormat": "Say {$com.kantiai.voice.text$}" } ], "suggestions": { "firstLineItemLabelWidth": 60, "lineIndentation": 0 } } ] },
+          "data": [ { "id": "com.kantiai.voice.text", "type": "text", "label": "Text", "default": "Going live in one minute." } ]
+        },
+        {
+          "id": "com.kantiai.voice.stop",
+          "name": "Stop speaking",
+          "prefix": "Kanti Voice",
+          "type": "communicate",
+          "lines": { "action": [ { "language": "default", "data": [ { "lineFormat": "Stop speaking" } ] } ] }
+        }
+      ],
+      "events": [],
+      "states": []
+    }
+  ],
+  "settings": []
+}
