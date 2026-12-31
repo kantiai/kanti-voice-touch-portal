@@ -21,7 +21,7 @@ jobs:
         with: { name: plugin }
       - shell: bash
         run: |
-          choco install ffmpeg -y --no-progress | tail -1; unzip -q KantiVoice-1.0.1.tpp
+          choco install ffmpeg -y --no-progress | tail -1; python -m zipfile -e KantiVoice-1.0.1.tpp .
           ffmpeg -loglevel error -y -f dshow -i "audio=CABLE Output (VB-Audio Virtual Cable)" -t 25 -ac 1 -ar 24000 -f s16le a.raw & sleep 3
           python test/talk.py KantiVoice/kanti-voice.exe; wait; python test/heard.py a.raw 4
   linux:
