@@ -7,11 +7,12 @@ export DISPLAY=:9; Xvfb :9 -screen 0 1360x820x24 > /dev/null 2>&1 & sleep 2; exp
 ./tp.AppImage > out/tp.log 2>&1 & sleep 25; import -window root out/1.png
 click() { xdotool mousemove $1 $2; sleep .5; xdotool click ${3:-1}; sleep 3; N=$((N + 1)); import -window root out/$N.png; }
 N=1
+click 984 479                  # Yes, trust the plugin. The setup window covers most of the question.
 click 533 724                  # Skip the setup
-click 950 479                  # Yes, trust the plugin
+click 984 479
 click 566 500                  # Skip the tour
 ps aux | grep "[k]anti-voice"; ss -tnp | grep 12136
 click 452 596                  # an empty place on the page
 click 452 596
-xdotool type --delay 60 "Kanti"; sleep 3; import -window root out/typed.png
+click 200 142; xdotool type --delay 150 "Kanti"; sleep 3; import -window root out/typed.png
 grep -i -E "kanti|plug" "$HOME/.config/TouchPortal/log.txt" | tail -15; grep -i kanti out/tp.log | tail

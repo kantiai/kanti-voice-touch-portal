@@ -21,7 +21,7 @@ The voice speaks English. It is in the plug-in and runs on your computer, so the
 
 ## What it needs
 
-Touch Portal 4 or newer on Windows, a Mac (Intel or Apple) or 64-bit Linux. On Linux it plays with `paplay` or `aplay`.
+Touch Portal 4 or newer with its Pro Upgrade, which plug-ins need, on Windows, a Mac (Intel or Apple) or 64-bit Linux. On Linux it plays with `paplay` or `aplay`.
 
 ## How it is tested
 
