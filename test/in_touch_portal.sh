@@ -15,4 +15,5 @@ ps aux | grep "[k]anti-voice"; ss -tnp | grep 12136
 click 452 596                  # an empty place on the page
 click 452 596
 click 200 142; xdotool type --delay 150 "Kanti"; sleep 3; import -window root out/typed.png
+click 262 436; click 262 436 # Say a sentence
 grep -i -E "kanti|plug" "$HOME/.config/TouchPortal/log.txt" | tail -15; grep -i kanti out/tp.log | tail

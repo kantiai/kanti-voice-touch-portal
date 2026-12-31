@@ -25,7 +25,7 @@ Touch Portal 4 or newer with its Pro Upgrade, which plug-ins need, on Windows, a
 
 ## How it is tested
 
-Each change builds the plug-in once and runs that file on Windows, a Mac and Linux. A script plays Touch Portal's part and sends the messages from its documentation, while the sound card is recorded. The real Touch Portal for Linux starts it too.
+Each change builds the plug-in once and runs that file on Windows, a Mac and Linux. A script plays Touch Portal's part and sends the messages from its documentation, while the sound card is recorded. The real Touch Portal for Linux loads it, starts it and lists both actions. Pressing the button on a phone is the one step that no machine does for us.
 
 ## Build it
 
